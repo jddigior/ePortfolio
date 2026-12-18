@@ -4,22 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blade-off containment study · Jonathan Di Giorgio</title>
-<meta name="description" content="An LS-DYNA study of a compressor blade breaking off in flight. The data went toward FAA engine certification.">
+<meta name="description" content="I ran eight LS-DYNA simulations of a blade breaking free inside a jet engine. The results supported FAA certification.">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="canonical" href="https://www.jonathandigiorgio.com/projects/blade-off-containment/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blade-off containment study · Jonathan Di Giorgio">
-<meta property="og:description" content="An LS-DYNA study of a compressor blade breaking off in flight. The data went toward FAA engine certification.">
+<meta property="og:description" content="I ran eight LS-DYNA simulations of a blade breaking free inside a jet engine. The results supported FAA certification.">
 <meta property="og:image" content="https://www.jonathandigiorgio.com/assets/img/pw-2-405.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="../../favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=20261124d">
+<link rel="preload" href="../../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261217a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ9CX0GBKX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZJ9CX0GBKX');</script>
 </head>
@@ -27,36 +25,38 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="wordmark" href="../../">Jonathan Di Giorgio</a>
-    <nav class="nav" aria-label="Main">
-      <a href="../../#work">Work</a>
-      <a href="../../#projects" aria-current="page">Projects</a>
+    <a class="wordmark" href="../../" aria-label="JDG. Jonathan Di Giorgio home">JDG<span>.</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../projects/" aria-current="page">Projects</a>
+      <a href="../../#work">Experience</a>
       <a href="../../#about">About</a>
-      <a class="nav-cta" href="../../assets/docs/Jonathan_DiGiorgio_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="nav-cta" href="../../assets/docs/Jonathan_DiGiorgio_Resume.pdf" target="_blank" rel="noopener">Resume <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>
 </header>
 <main id="main" class="proj">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#projects">← All projects</a><span>04 of 10</span></nav>
-    <header class="proj-head">
-      <p class="proj-kind">Internship · Pratt &amp; Whitney Canada · 2024</p>
-      <h1>Blade-off containment study</h1>
-      <p class="proj-lede">An LS-DYNA study showing that a compressor blade stays inside the engine case if it breaks off in flight.</p>
-    </header>
-    <div class="proj-facts">
-      <dl class="title-block compact"><div class="tb-cell"><dt>My role</dt><dd>Structural FEA intern</dd></div><div class="tb-cell"><dt>When</dt><dd>Jan to Apr 2024</dd></div><div class="tb-cell"><dt>Tools</dt><dd>LS-DYNA, LS-PrePost, Altair HyperMesh, CATIA V5, SpaceClaim</dd></div></dl>
-      <dl class="figures big"><div><dt>8</dt><dd>runs, each more detailed</dd></div><div><dt>FAA</dt><dd>certification data</dd></div><div><dt>42%</dt><dd>saving in a separate composite study</dd></div></dl>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../projects/">← All projects</a><span>04 of 10</span></nav>
+    <div class="overview">
+      <header class="proj-head">
+        <p class="proj-kind">Internship · Pratt &amp; Whitney Canada · 2024</p>
+        <h1>Blade-off containment study</h1>
+        <p class="proj-lede">An LS-DYNA study showing that a compressor blade stays inside the engine case if it breaks off in flight.</p>
+        <dl class="title-block"><div class="tb-cell"><dt>My role</dt><dd>Structural FEA intern</dd></div><div class="tb-cell"><dt>When</dt><dd>Jan to Apr 2024</dd></div><div class="tb-cell"><dt>Tools</dt><dd>LS-DYNA, LS-PrePost, Altair HyperMesh, CATIA V5, SpaceClaim</dd></div></dl>
+
+      </header>
+      <div class="proj-hero"><figure class="plate" style="--nat:405px"><a class="zoom" href="../../assets/img/pw-2-405.webp" data-caption="Stress on the engine case at impact." aria-label="Open full size: Stress contour on a jet engine containment case at blade impact"><img src="../../assets/img/pw-2-405.webp" srcset="../../assets/img/pw-2-405.webp 405w" sizes="(min-width: 900px) 580px, 100vw" width="405" height="393" alt="Stress contour on a jet engine containment case at blade impact" decoding="async" fetchpriority="high"></a><figcaption>Stress on the engine case at impact.</figcaption></figure></div>
     </div>
+    <dl class="figures big"><div><dt>8</dt><dd>runs, each more detailed</dd></div><div><dt>FAA</dt><dd>certification data</dd></div></dl>
   </div>
-  <div class="wrap proj-hero"></div>
   <div class="wrap proj-body">
-    <section class="psec"><h2>The question</h2><div class="psec-body"><p>If a compressor blade breaks off in flight, the engine case has to contain it. During my internship at Pratt &amp; Whitney Canada I ran a blade-off containment study on a compressor with new design changes, following FAA guidance and P&amp;W best practice.</p></div></section><section class="psec"><h2>How I ran it</h2><div class="psec-body"><p>I defeatured the compressor assembly in CATIA and SpaceClaim, meshed and prepped it in Altair HyperMesh, and applied the boundary conditions for the LS-DYNA solver. Then I worked through 8 runs of increasing complexity, each one closer to the real event. Getting the inputs meant working with several departments, and I wrote the study up in a formal report and presentation.</p><div class="figgrid c2 "><figure class="plate" style="--nat:320px"><a class="zoom" href="../../assets/img/pw-1-320.webp" data-caption="Blade released inside the case." aria-label="Open full size: LS-DYNA model of the containment case with the released blade inside"><img src="../../assets/img/pw-1-320.webp" srcset="../../assets/img/pw-1-320.webp 320w" sizes="(min-width: 1100px) 900px, 100vw" width="320" height="308" alt="LS-DYNA model of the containment case with the released blade inside" decoding="async" loading="lazy"></a><figcaption>Blade released inside the case.</figcaption></figure><figure class="plate" style="--nat:405px"><a class="zoom" href="../../assets/img/pw-2-405.webp" data-caption="Stress on the case at impact." aria-label="Open full size: Stress contour on the case where the blade strikes it"><img src="../../assets/img/pw-2-405.webp" srcset="../../assets/img/pw-2-405.webp 405w" sizes="(min-width: 1100px) 900px, 100vw" width="405" height="393" alt="Stress contour on the case where the blade strikes it" decoding="async" loading="lazy"></a><figcaption>Stress on the case at impact.</figcaption></figure></div></div></section><section class="psec"><h2>Result</h2><div class="psec-body"><p>The study confirmed the blade stays contained with the new design changes, and its data went toward FAA engine certification.</p></div></section><section class="psec"><h2>The rest of the term</h2><div class="psec-body"><ul class="ticks"><li>Led a study in ANSYS ACP on replacing an aluminum part with a composite, which showed a 42% weight saving.</li><li>Simulated hail and ice ingestion on a proposed composite bypass vane.</li><li>Flagged more than 10 designs that didn't meet FAA or company guidelines, and presented 3 technical reports.</li></ul></div></section>
-    
+    <section class="psec"><h2>The question</h2><div class="psec-body"><p>If a compressor blade breaks off in flight, the engine case has to contain it. During my internship at Pratt &amp; Whitney Canada I ran a blade-off containment study on a compressor with new design changes, following FAA guidance and P&amp;W best practice.</p></div></section><section class="psec"><h2>How I ran it</h2><div class="psec-body"><p>I defeatured the compressor assembly in CATIA and SpaceClaim, meshed and prepped it in Altair HyperMesh, and applied the boundary conditions for the LS-DYNA solver. Then I worked through 8 runs of increasing complexity, each one closer to the real event. Getting the inputs meant working with several departments, and I wrote the study up in a formal report and presentation.</p><figure class="plate" style="--nat:320px"><a class="zoom" href="../../assets/img/pw-1-320.webp" data-caption="Blade released inside the case." aria-label="Open full size: LS-DYNA model of the containment case with the released blade inside"><img src="../../assets/img/pw-1-320.webp" srcset="../../assets/img/pw-1-320.webp 320w" sizes="(min-width: 1100px) 900px, 100vw" width="320" height="308" alt="LS-DYNA model of the containment case with the released blade inside" decoding="async" loading="lazy"></a><figcaption>Blade released inside the case.</figcaption></figure></div></section><section class="psec"><h2>Result</h2><div class="psec-body"><p>The study confirmed the blade stays contained with the new design changes, and its data went toward FAA engine certification.</p></div></section><section class="psec"><h2>The rest of the term</h2><div class="psec-body"><ul class="ticks"><li>Led a study in ANSYS ACP on replacing an aluminum part with a composite, which showed a 42% weight saving.</li><li>Simulated hail and ice ingestion on a proposed composite bypass vane.</li><li>Flagged more than 10 designs that didn't meet FAA or company guidelines, and presented 3 technical reports.</li></ul></div></section>
   </div>
   <nav class="wrap pager" aria-label="More projects">
-    <a href="../../projects/watdig-tbm/"><span>Previous</span>Tunnel boring machine</a>
-    <a href="../../projects/axon-v1/" class="next"><span>Next</span>Axon V1 differential wrist</a>
+    <a href="../watdig-tbm/"><span>Previous</span>Tunnel boring machine</a>
+    <a href="../axon-v1/" class="next"><span>Next</span>Axon V1 differential wrist</a>
   </nav>
 </main>
 <footer class="site-foot" id="contact">
@@ -81,6 +81,6 @@
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-next" type="button" aria-label="Next image">→</button>
 </dialog>
-<script src="../../assets/site.js?v=20261124d" defer></script>
+<script src="../../assets/site.js?v=20261217a" defer></script>
 </body>
 </html>

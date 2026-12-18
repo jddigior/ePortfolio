@@ -25,13 +25,12 @@ Copy tells
 - Bold labels with colons on every list item, em dashes everywhere
 - Services sections and claims nobody can check
 
-## What this site does instead ("from the bench", redesigned 2026-11-24 with the frontend-design plugin)
-- Palette taken from Axon V2 itself: graphite `#22252A` ink, bench white `#F3F4F2`, arm grey `#6F737A`, bearing blue `#9EC3DB` (the arm's pale-blue caps; used only on interactive things), birch `#D8B98A` (the ledge in the hero photo). Dark mode keeps the same roles.
-- One family, Archivo, using its width axis: wide and heavy for headings (like part numbers stamped into a casting), normal width for reading, semi-condensed for small labels. Tabular figures for numbers instead of a monospace face. No all-caps labels.
-- The hero photo is the one bold element: it opens the page, and a birch band starts at the photo's ledge and carries the legend, so the arm sits on the page. Numbered balloons stay because they map to real subsystems.
-- Work is a timeline (dates, a rail with a node per role, stats always visible). Project index numbering, FIG. labels and appended arrows were removed, since the content isn't a sequence.
-- Real photos and CAD from the work, shown on neutral plates at their native resolution so nothing gets stretched
-- Small 3–4 px radii, few rules, no shadows
-- Interaction only where it helps: the project index previews each project's image, the Axon V2 explorer switches subsystems, images open full size
-- Every project is two clicks from the home page (home, then project)
-- Copy follows Profile/writing-style.md and was run through the humanizer checklist
+## Portfolio layout, December 2026
+
+The homepage opens with Jonathan's work at Neuralink and Tesla alongside his isometric CAD render of Axon V2. The drawing labels link to the actual gearbox, wrist and gripper sections. The demo loads footage of three tests on demand. The full study distinguishes shoulder lift from payload at full reach.
+
+The featured projects show a personal build and two student team designs. Every card includes an image, Jonathan's contribution and a result. The gallery at `/projects/` includes every visible project. Filtering sets a URL query parameter so a visitor can share a category or return to it from a case study. All projects remain visible without JavaScript.
+
+The layout uses self-hosted DM Sans for headings and body text and IBM Plex Mono for drawing labels and project context. Font licenses are in `assets/fonts/`. The CAD illustration uses a background grid and a silhouette traced against `_src/axon-iso.png`. If the CAD view changes, update the inline clip path in `build.py` and the three callout positions in `assets/site.css`.
+
+When reviewing changes, check both colour schemes, reduced motion, keyboard navigation and a narrow mobile screen. Verify deep links to Axon subsystems, demo playback, the project filters, the résumé and all local media after rebuilding.

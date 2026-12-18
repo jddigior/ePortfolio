@@ -14,9 +14,9 @@ Then open http://localhost:8000.
 
 ## Edit
 
-- `content.py` has all the copy, the project list and the image definitions.
+- `content.py` has all the copy, the project list and the image definitions. Change `FEATURED` to pick the homepage projects. The gallery is generated from the public entries in `PROJECTS`.
 - `build.py` has the page templates and the image pipeline (sources in `_src/`, output in `assets/img/`).
 - `assets/site.css` and `assets/site.js` are hand-written.
-- `DESIGN-NOTES.md` lists the AI-site tells this design avoids.
+- `DESIGN-NOTES.md` lists the layout decisions and visual checks.
 
 Run `python build.py` after any change and commit the generated files. Netlify serves the repo root as-is.

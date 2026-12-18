@@ -1,6 +1,6 @@
 """All site copy and image definitions. Facts come from ../Experience and ../Projects."""
 
-VERSION = "20261124d"
+VERSION = "20261217a"
 EMAIL = "jonathan.digiorgio04@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/j-digiorgio/"
 GITHUB = "https://github.com/jddigior"
@@ -22,6 +22,9 @@ def bind(img, largest):
 # --------------------------------------------------------------------------- images
 # key: src file in _src, optional crop (l, t, r, b as fractions), widths
 IMAGES = {
+    "axon-iso": {"src": "axon-iso.png", "widths": (620, 1150, 1640), "q": 90},
+    "axon-drives": {"src": "axon-drives.jpg", "widths": (480, 960)},
+    "axon-gearbox": {"src": "axon-gearbox.jpg", "widths": (480, 960)},
     "hero": {"src": "axon-v2_web_main-photo.webp", "widths": (700, 1100, 1377), "q": 78},
     "axon-labelled": {"src": "axon-v2_web_6dof-labelled.webp", "widths": (800, 1500)},
     "axon-base": {"src": "axon-v2_web_rotating-base.webp", "widths": (800, 1500)},
@@ -80,26 +83,17 @@ IMAGES = {
 
 # --------------------------------------------------------------------------- home
 
-PITCH = "I design robots and the machines that build and test hardware."
-HERO_SUB = ("My last two internships were at Neuralink, where I built a robotic cell that makes surgical needles "
-            "and a fleet of lifetime testers for brain implants. Before that I designed stamped and die-cast parts "
-            "for Cybertruck and Robotaxi at Tesla.")
+PITCH = "Mechanical Engineering &amp; Robotics"
+HERO_SUB = ('I study mechanical engineering at Waterloo. At <a href="#work">Neuralink</a>, '
+            'I built a robotic cell that increased surgical needle production capacity 25×. '
+            'At <a href="#tesla">Tesla</a>, I designed parts for Cybertruck and Robotaxi.')
 
-TITLE_BLOCK = [
-    ("School", "University of Waterloo, Mechanical Engineering, Mechatronics option"),
-    ("Graduating", "April 2027, 96.0% average"),
-    ("Internships", "Neuralink (2x), Tesla, Pratt &amp; Whitney Canada, S&amp;C Electric"),
-    ("Looking for", "Full-time robotics and mechanical design roles from summer 2027"),
-    ("Work status", "Canadian citizen, eligible for TN status in the US"),
-]
 
-BALLOONS = [
-    {"x": 27, "y": 83, "label": "Rotating base", "spec": "5:1 belt drive, holds the electronics", "href": "sub-1"},
-    {"x": 41, "y": 30, "label": "Shoulder cycloidal gearbox", "spec": "58.5:1, 30 Nm", "href": "sub-2"},
-    {"x": 66.8, "y": 14.8, "label": "Elbow cycloidal gearbox", "spec": "52:1, 8.3 Nm", "href": "sub-2"},
-    {"x": 74.5, "y": 25, "label": "Planetary elbow roll", "spec": "4:1, the sixth axis", "href": "sub-3"},
-    {"x": 84.5, "y": 50, "label": "Differential wrist", "spec": "Bevel gears, pitch and roll", "href": "sub-4"},
-    {"x": 87.5, "y": 77, "label": "Fin-ray gripper", "spec": "Parallel four-bar, 70 mm", "href": "sub-5"},
+FEATURED = ("axon-v2", "warg-drone", "watdig-tbm")
+DEMO = [
+    ("reach", "Full reach", "The arm extends to 690 mm, shown at twice the original speed."),
+    ("grip-egg", "Gripper", "The flexible fingers close around an egg."),
+    ("repeat", "Repeatability", "The arm returns to a dial indicator. The average error over four cycles was 1.08 mm."),
 ]
 
 
@@ -110,7 +104,7 @@ ROLES = [
         "lead": ("I designed, built and validated a robotic cell that laser-mills, cleans and inspects microscopic surgical needles "
                  "on its own. Before it, loading, moving parts between stations and cleaning were done by hand, and the line made "
                  "about 100 needles a month."),
-        "figures": [("25x", "capacity, to 2,500 needles a month"), ("99%+", "yield in validation"),
+        "figures": [("25×", "validated capacity, 2,500 needles per month"), ("99%+", "yield in validation"),
                     ("8 min", "cycle per needle"), ("8 to 12 h", "unattended overnight runs")],
         "points": [
             "Owned all of the mechanical and electrical design, then built and wired the cell myself.",
@@ -127,7 +121,7 @@ ROLES = [
         "title": "Mechanical Engineering Intern, Brain Interfaces",
         "lead": ("I designed and scaled an accelerated lifetime tester for neural implants. By the end of the term 10 to 20 of them "
                  "were running, and their data went into an FDA submission."),
-        "figures": [("4 months", "cut from implant design iteration"), ("5 to 10x", "accelerated aging"),
+        "figures": [("4 months", "cut from implant design iteration"), ("5 to 10×", "accelerated aging"),
                     ("0.1%", "fluid chemistry and temperature control"), ("10 to 20", "testers running")],
         "points": [
             "Designed a cyclic-tension fatigue tester for neural threads and built it into the lifetime tester.",
@@ -139,7 +133,7 @@ ROLES = [
         "tools": "<span>Tools</span> SOLIDWORKS, DFMA, GD&amp;T, KiCad, ESP32, C++, FreeRTOS, I2C, Python, COMSOL",
     },
     {
-        "company": "Tesla", "dates": "Aug to Dec 2024", "place": "Fremont, CA",
+        "id": "tesla", "company": "Tesla", "dates": "Aug to Dec 2024", "place": "Fremont, CA",
         "title": "Mechanical Design Engineering Intern, Body Structure Repair",
         "lead": ("I designed stamped and high-pressure die-cast service parts for Cybertruck and Robotaxi. They let a technician "
                  "repair one section instead of replacing a large assembly, and across the fleet they're projected to save "
@@ -196,9 +190,6 @@ TEAMS = [
     {"name": "Waterloo Rocketry", "role": "Airframe Team Member", "dates": "2022 to 2023",
      "note": "Machined and assembled carbon fibre airframe sections"},
 ]
-
-PROJECTS_INTRO = ("Personal builds, design team hardware and course work. "
-                  "Each one has its own page with photos, CAD and the numbers.")
 
 BIO = [
     ("I've liked building things for as long as I can remember. It started with marble tracks that were far taller than they "
@@ -273,7 +264,7 @@ def clip(name, alt, caption, p, n=None, cls=""):
     w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "vid", name + ".webp")).size
     label = f'<span class="fig-n">FIG. {n}</span> ' if n else ""
     cap = f"<figcaption>{label}{caption}</figcaption>" if caption or n else ""
-    return (f'<figure class="plate fill clip {cls}"><video class="loop" muted loop playsinline preload="none" '
+    return (f'<figure class="plate fill clip {cls}"><video class="loop" controls muted loop playsinline preload="none" '
             f'poster="{p}assets/vid/{name}.webp" width="{w}" height="{h}" aria-label="{alt}">'
             f'<source src="{p}assets/vid/{name}.mp4" type="video/mp4"></video>{cap}</figure>')
 
@@ -315,11 +306,11 @@ def axon_v2_body(fig, p):
     for s in SUBSYSTEMS:
         for (x, y) in s["spot"]:
             spots.append(f'<button type="button" class="spot" data-sub="{s["n"]}" style="--x:{x}%;--y:{y}%" aria-label="{s["n"]}. {s["name"]}"></button>')
-        tabs.append(f'<button type="button" class="tab" data-sub="{s["n"]}" role="tab" aria-selected="{"true" if s["n"] == 1 else "false"}"><span>{s["n"]}</span>{s["name"]}</button>')
-        panels.append(f"""<article class="sub" id="sub-{s["n"]}" data-sub="{s["n"]}" role="tabpanel">
+        tabs.append(f'<button type="button" class="tab" data-sub="{s["n"]}" id="tab-{s["n"]}" aria-controls="sub-{s["n"]}" role="tab" aria-selected="{"true" if s["n"] == 1 else "false"}"><span>{s["n"]}</span>{s["name"]}</button>')
+        panels.append(f"""<div class="sub" id="sub-{s["n"]}" data-sub="{s["n"]}" role="tabpanel" aria-labelledby="tab-{s["n"]}">
   {fig(s["key"], f'Labelled section view of the {s["name"].lower()}', f'{s["name"]}, section view. Click to enlarge.', sizes="(min-width: 1240px) 820px, 100vw", fill=True)}
   <div class="sub-text"><h3>{s["name"]}</h3><p>{s["text"]}</p><p class="spec">{s["spec"]}</p></div>
-</article>""")
+</div>""")
     explorer = f"""<div class="explorer">
   <div class="ex-map">
     <div class="ex-img">{_img("axon-labelled", "Render of Axon V2 with its five subsystems numbered", sizes="(min-width: 1100px) 440px, 100vw", prefix=p)}{"".join(spots)}</div>
@@ -359,6 +350,10 @@ def axon_v2_body(fig, p):
             "Everything is designed for 3D printing around off-the-shelf bearings, belts and motors, which made each iteration quick to print and test."),
             fig("ax-torque", "Torque equations and a results table for the shoulder and elbow", "Torque sizing for the shoulder and elbow, which set the motors and reductions.", n=1)),
         sec("Subsystems", '<p class="hint">Pick a number on the render or a subsystem from the list.</p>', explorer, anchor="subsystems", wide=True),
+        sec("Building the gearboxes", P(
+            "The shoulder needs more torque than the elbow, so I used a larger stepper and a 58.5:1 reduction there. The elbow uses a smaller motor and a 52:1 reduction."),
+            grid(fig("axon-gearbox", "Printed gearbox housing, pins, pulley and bearing before assembly", "Gearbox parts before assembly.", fill=True),
+                 fig("axon-drives", "Two blue and grey cycloidal gearboxes side by side", "Shoulder and elbow drives.", fill=True), cls="matched")),
         sec("Electronics and control", P(
             "I owned the electrical side, from the schematics for 4 stepper motors and 3 servos through the wiring and the robot control firmware. The steppers run on TMC2209 drivers on an Arduino CNC shield, each current-limited below its rating so nothing overheats, and a buck converter drops the supply voltage for the servos.",
             "Inverse kinematics I wrote runs on a laptop and streams joint targets to the Arduino over serial. The arm runs a homing sequence at startup, and the wrist uses servos so it never needs homing."),
@@ -391,7 +386,7 @@ def axon_v2_body(fig, p):
             '<div class="split">',
             P("A dial indicator measured how close the arm returns to the same point. It moved away and back four times, and the average error was 1.08 mm against a 5 mm target."),
             repeat_table, '</div>',
-            clip("repeat", "Video of Axon V2 moving away from a dial indicator and returning to it", "One cycle of the repeatability test against the dial indicator.", p, n=1, cls="mid")),
+            clip("repeat", "Video of Axon V2 moving away from a dial indicator and returning to it", "One cycle of the repeatability test against the dial indicator.", p, n=1, cls="mid"), anchor="verification"),
         sec("Specifications", joints, cost),
     ])
 
@@ -411,7 +406,7 @@ def axon_v1_body(fig, p):
                  fig("v1-internals", "The wrist with its covers removed, showing the motor and frame", "Covers off.", n=5, fill=True),
                  fig("v1-rig", "The wrist mounted on its stress test rig", "Stress testing on the rig I designed.", n=6, fill=True), cols=3, cls="matched-tall")),
         sec("What I learned", P(
-            "It met every constraint I set, with about 1.3 Nm of output torque, smooth coordinated motion and close to zero backlash, for under $50. It also gave me a list for the next version, with closed-loop control, contactless homing and better wire routing at the top. Most of that went into Axon V2.")),
+            "It met every constraint I set, with about 1.3 Nm of output torque, smooth coordinated motion and close to zero backlash, for under $50. It also gave me a list for the next version, with closed-loop control, contactless homing and better wire routing at the top. On <a href='../axon-v2/'>Axon V2</a>, I used removable panels for cable access and kept the steppers open loop.")),
     ])
 
 
@@ -429,7 +424,7 @@ def chess_body(fig, p):
         sec("Results", UL(
             "Moved pieces correctly more than 95% of the time.",
             "Read the opponent's move correctly more than 95% of the time.",
-            "Never lost a game, with a theoretical rating of 3620 Elo.")),
+            "The robot never lost a game during testing.")),
     ])
 
 
@@ -443,7 +438,7 @@ def cycloidal_body(fig, p):
             "Drove it with a stepper motor, an Arduino and a stepper driver."),
             fig("cyclo-section", "Section view of the 3D-printed cycloidal reducer", "Section view of the reducer.", n=2)),
         sec("Results", P(
-            "It ran at 9:1 as designed, and it showed me several things to fix. Those fixes went straight into the Axon V2 shoulder and elbow gearboxes.")),
+            "It ran at 9:1 as designed, and it showed me several things to fix. I used the same mechanism in the <a href='../axon-v2/#sub-2'>shoulder and elbow of Axon V2</a>, this time with bearings.")),
     ])
 
 
@@ -551,8 +546,7 @@ def containment_body(fig, p):
             "If a compressor blade breaks off in flight, the engine case has to contain it. During my internship at Pratt &amp; Whitney Canada I ran a blade-off containment study on a compressor with new design changes, following FAA guidance and P&amp;W best practice.")),
         sec("How I ran it", P(
             "I defeatured the compressor assembly in CATIA and SpaceClaim, meshed and prepped it in Altair HyperMesh, and applied the boundary conditions for the LS-DYNA solver. Then I worked through 8 runs of increasing complexity, each one closer to the real event. Getting the inputs meant working with several departments, and I wrote the study up in a formal report and presentation."),
-            grid(fig("pw-1", "LS-DYNA model of the containment case with the released blade inside", "Blade released inside the case.", n=1),
-                 fig("pw-2", "Stress contour on the case where the blade strikes it", "Stress on the case at impact.", n=2))),
+            fig("pw-1", "LS-DYNA model of the containment case with the released blade inside", "Blade released inside the case.", n=1)),
         sec("Result", P(
             "The study confirmed the blade stays contained with the new design changes, and its data went toward FAA engine certification.")),
         sec("The rest of the term", UL(
@@ -567,25 +561,25 @@ def containment_body(fig, p):
 PROJECTS = [
     {
         "slug": "axon-v2", "title": "Axon V2 robotic arm", "kind": "Personal project · 2026",
-        "short": "A 6-DOF arm on custom cycloidal and planetary gearboxes. 3 kg payload and about 1 mm repeatability for under $300.",
-        "fact": "3 kg payload, 690 mm reach, ~1 mm repeatability, $297 in parts",
-        "lede": "A six-axis arm built around custom 3D-printed cycloidal and planetary gearboxes. It lifts 3 kg, reaches 690 mm and repeats to about 1 mm, and the parts cost $296.70.",
-        "cover": "hero", "index_cover": "axon-folded", "cover_alt": "Axon V2 robot arm on a wooden ledge",
+        "category": "Robotics",
+        "short": "I co-designed a six-axis arm and wrote its control software. It holds 1.5 kg at full reach and cost $297 in parts.",
+        "lede": "I co-designed a six-axis robot arm for under $300. I designed the electronics and wrote the firmware and inverse kinematics to control four steppers and three servos.",
+        "cover": "hero", "cover_alt": "Axon V2 robot arm on a wooden ledge",
         "hero_caption": "Axon V2 on its weighted base plate.",
-        "meta": [("My role", "Mechanical and electrical design"), ("When", "2026"),
-                 ("Tools", "Onshape, 3D printing, NEMA 14, 17 and 23 steppers, TMC2209, servos")],
-        "figures": [("3 kg", "max payload"), ("690 mm", "reach"), ("~1 mm", "repeatability"), ("$297", "in parts")],
+        "meta": [("My role", "Mechanical co-design, electrical design and control firmware"), ("When", "2026"),
+                 ("Tools", "Onshape, 3D printing, Arduino, TMC2209")],
+        "figures": [("3 kg", "shoulder lift"), ("690 mm", "reach"), ("1.08 mm", "average return error"), ("$297", "in parts")],
         "body": axon_v2_body,
         "links": [("Live CAD in Onshape", "https://cad.onshape.com/documents/89cf0009362a9f4b36c676c7/w/fa1475b775bea1364fdb21dd/e/bf43eb84fbcd42c9c9dab1a0?renderMode=0&amp;uiState=6a7958dae6e9bfac068b8839"),
                   ],
     },
     {
-        "slug": "warg-drone", "title": "Drone hardware for WARG", "kind": "Design team · 2023 to 2024",
-        "short": "Arm clamps, carbon fibre landing gear and a power board housing. All three flew at AEAC.",
-        "fact": "Arm play down 56%, landing gear 300 g with a 130° landing angle",
+        "slug": "warg-drone", "title": "WARG drone hardware", "kind": "Design team · 2023 to 2024",
+        "category": "Mechanical design",
+        "short": "My clamps reduced arm play by 56%. I also designed the landing gear and power board housing for the competition drone.",
         "lede": "Three parts I designed for the Waterloo Aerial Robotics Group's competition drone, from first sketch to flying hardware.",
         "cover": "warg-gear-drone", "cover_alt": "Render of the WARG drone on its carbon fibre landing gear", "fit": "contain",
-        "hero": "warg-clamp-render", "hero_caption": "The X-frame arm clamp, rendered in place under the frame.",
+        "hero": "warg-clamp-render", "hero_alt": "Arm clamp mounted under the drone frame", "hero_caption": "The X-frame arm clamp, rendered in place under the frame.",
         "meta": [("My role", "Mechanical design team member"), ("When", "Sept 2023 to Aug 2024"),
                  ("Tools", "SOLIDWORKS and PDM, FEA, GD&amp;T, waterjet, 3D printing")],
         "figures": [("3", "parts designed and flown"), ("56%", "less arm play"), ("130°", "landing angle"), ("12 g", "board housing")],
@@ -593,10 +587,10 @@ PROJECTS = [
     },
     {
         "slug": "watdig-tbm", "title": "Tunnel boring machine", "kind": "Design team · 2024 to 2025",
-        "short": "Led chassis, propulsion and a hydraulic steering system for The Boring Company's Not-a-Boring Competition.",
-        "fact": "Steering against 3 kNm, competed at NaBC 2025 in Texas",
+        "category": "Mechanical design",
+        "short": "I led a team of four on chassis and propulsion and designed hydraulic steering for 3 kN·m of torque.",
         "lede": "I led four people on the chassis, propulsion and steering of WatDig's tunnel boring machine, which competed at NaBC 2025.",
-        "cover": "tbm-cad", "index_cover": "tbm-artic", "cover_alt": "CAD render of the full WatDig tunnel boring machine",
+        "cover": "tbm-cad", "index_cover": "tbm-night", "cover_alt": "CAD render of the full WatDig tunnel boring machine",
         "meta": [("My role", "Mechanical Team Lead, Chassis &amp; Propulsion"), ("When", "May 2024 to 2025"),
                  ("Tools", "Onshape, hand calculations, FEA, hydraulics")],
         "figures": [("4", "people on my subteam"), ("3 kNm", "steering torque"), ("NaBC", "2025, Texas")],
@@ -605,20 +599,20 @@ PROJECTS = [
     },
     {
         "slug": "blade-off-containment", "title": "Blade-off containment study", "kind": "Internship · Pratt &amp; Whitney Canada · 2024",
-        "short": "An LS-DYNA study of a compressor blade breaking off in flight. The data went toward FAA engine certification.",
-        "fact": "8 LS-DYNA runs, data used for FAA engine certification",
+        "category": "Simulation",
+        "short": "I ran eight LS-DYNA simulations of a blade breaking free inside a jet engine. The results supported FAA certification.",
         "lede": "An LS-DYNA study showing that a compressor blade stays inside the engine case if it breaks off in flight.",
         "cover": "pw-2", "cover_alt": "Stress contour on a jet engine containment case at blade impact", "fit": "contain",
-        "hero_html": "",
+        "hero_fill": False, "hero_caption": "Stress on the engine case at impact.",
         "meta": [("My role", "Structural FEA intern"), ("When", "Jan to Apr 2024"),
                  ("Tools", "LS-DYNA, LS-PrePost, Altair HyperMesh, CATIA V5, SpaceClaim")],
-        "figures": [("8", "runs, each more detailed"), ("FAA", "certification data"), ("42%", "saving in a separate composite study")],
+        "figures": [("8", "runs, each more detailed"), ("FAA", "certification data")],
         "body": containment_body,
     },
     {
         "slug": "axon-v1", "title": "Axon V1 differential wrist", "kind": "Personal project",
-        "short": "A two-axis belt-driven differential wrist. 1.3 Nm, near-zero backlash, under $50.",
-        "fact": "1.3 Nm output, close to zero backlash, under $50",
+        "category": "Robotics",
+        "short": "I built a two-axis differential wrist with 1.3 Nm of torque and near-zero backlash for under $50.",
         "lede": "The two-axis wrist I built before the full arm, to learn differentials, stepper control and synchronized motion.",
         "cover": "v1-exploded", "cover_alt": "Exploded render of the Axon V1 wrist",
         "hero_caption": "Exploded view of the wrist.",
@@ -630,12 +624,12 @@ PROJECTS = [
     },
     {
         "slug": "chess-robot", "title": "Autonomous chess robot", "kind": "Course project · 2023",
-        "short": "Computer vision, Stockfish and a 3-axis gantry. It never lost a game.",
-        "fact": "Over 95% move success, never lost a game",
+        "category": "Robotics",
+        "short": "I led a team of four building a robot that reads the board with OpenCV and makes over 95% of its moves correctly.",
         "lede": "A robot that sees its opponent's move and plays back on a real board. I led the team of four.",
         "cover": "chess-cover", "cover_alt": "The chess robot's gantry over a board mid-game",
         "hero_caption": "The gantry over the board, mid-game.",
-        "meta": [("My role", "Team lead, team of 4"), ("When", "Jan to Apr 2023, ME 101"),
+        "meta": [("My role", "Team lead, vision and gantry control"), ("When", "Jan to Apr 2023, ME 101"),
                  ("Tools", "SOLIDWORKS, AutoCAD, Python, OpenCV, RobotC, EV3")],
         "figures": [("95%+", "moves made correctly"), ("95%+", "opponent moves read correctly"), ("0", "games lost")],
         "body": chess_body,
@@ -643,8 +637,8 @@ PROJECTS = [
     },
     {
         "slug": "cycloidal-drive", "title": "Cycloidal drive study", "kind": "Personal project",
-        "short": "A fully printed 9:1 cycloidal reducer with no bearings, built to learn the mechanism.",
-        "fact": "9:1 reduction, fully 3D printed",
+        "category": "Mechanical design",
+        "short": "I calculated the geometry of a 9:1 cycloidal reducer by hand, then 3D printed and tested it without bearings.",
         "lede": "A bearing-free, fully printed cycloidal reducer I built to understand the mechanism before using it in Axon V2.",
         "cover": "cyclo-run", "cover_alt": "Printed cycloidal drive wired to an Arduino on a breadboard", "fit": "contain",
         "hero_fill": False, "hero_caption": "Running off an Arduino and a stepper driver.",
@@ -654,8 +648,8 @@ PROJECTS = [
     },
     {
         "slug": "light-switch", "title": "Remote light switch", "kind": "Personal project",
-        "short": "An IR-controlled servo that flips a wall switch. 99% success and a 3-day battery.",
-        "fact": "99% flip success, 3-day battery, no permanent changes",
+        "category": "Electronics",
+        "short": "I built a removable, remote-controlled servo that flips a wall switch with a 99% success rate.",
         "lede": "A servo unit that flips my bedroom light switch from an IR remote, and comes off without a trace.",
         "cover": "light-cover", "cover_alt": "Bench prototype with the microcontroller wired to the switch unit",
         "hero_caption": "Bench prototype, wired up next to the switch.",
@@ -666,8 +660,8 @@ PROJECTS = [
     {
         "hidden": True,  # off the site for now; delete this line to bring it back
         "slug": "smart-collar", "title": "Smart dog collar", "kind": "Capstone · 2026 to 2027 · In progress",
+        "category": "Electronics",
         "short": "Electrical lead on a five-person capstone building a collar that tracks a dog's vitals.",
-        "fact": "Power and haptics architecture, sized for an 8-hour runtime",
         "lede": "A collar that watches a dog's vitals for early signs of illness. I'm the electrical lead on our five-person team.",
         "cover": None, "cover_alt": "",
         "hero_html": '<figure class="plate fill diagram-plate">' + COLLAR_SVG + '<figcaption><span class="fig-n">FIG. 1</span> The power and haptics architecture I own, simplified.</figcaption></figure>',
@@ -678,8 +672,8 @@ PROJECTS = [
     },
     {
         "slug": "vehicle-dynamics", "title": "Vehicle dynamics in MATLAB", "kind": "Course project · ME 303",
-        "short": "A bicycle-model simulator solved with RK4. Graded 100% and used as a class example.",
-        "fact": "Graded 100%, used as a class example",
+        "category": "Simulation",
+        "short": "I modelled how a car handles in a turn. My professor used the simulator report as a class example.",
         "lede": "A vehicle handling simulator I wrote in MATLAB to recommend safe vehicle and driving parameters.",
         "cover": "vd-path", "cover_alt": "Plot of a vehicle's path in an oversteer case", "fit": "contain",
         "hero_fill": False, "hero_caption": "Vehicle path for an oversteering configuration.",
@@ -689,8 +683,8 @@ PROJECTS = [
     },
     {
         "slug": "vent-flap", "title": "Vent flap replacement", "kind": "Personal project",
-        "short": "Reverse-engineered replacement vent flaps. 30 other people have printed the model.",
-        "fact": "Saved $40, printed by 30 other people",
+        "category": "Mechanical design",
+        "short": "I reverse-engineered a broken vent flap for our house. Thirty other people have printed my replacement.",
         "lede": "Replacement exterior vent flaps, measured from a broken original and printed in PETG.",
         "cover": "vent-cover", "cover_alt": "Printed white vent flaps installed on a brick wall",
         "hero_caption": "Printed flaps installed on the house.",
@@ -700,4 +694,5 @@ PROJECTS = [
     },
 ]
 
+HIDDEN_SLUGS = {p["slug"] for p in PROJECTS if p.get("hidden")}
 PROJECTS = [p for p in PROJECTS if not p.get("hidden")]

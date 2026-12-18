@@ -2,29 +2,70 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // Hero balloons and legend highlight each other
-  $$('[data-b]').forEach(function (el) {
-    var n = el.getAttribute('data-b');
-    var on = function () { $$('[data-b="' + n + '"]').forEach(function (x) { x.classList.add('hl'); }); };
-    var off = function () { $$('[data-b="' + n + '"]').forEach(function (x) { x.classList.remove('hl'); }); };
-    el.addEventListener('mouseenter', on); el.addEventListener('mouseleave', off);
-    el.addEventListener('focus', on); el.addEventListener('blur', off);
+  // Navigation
+  const toggle = $('.menu-toggle');
+  const menu = $('#nav');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  document.addEventListener('click', e => { if (menu.classList.contains('open') && !toggle.contains(e.target)) setMenu(false); });
+  document.addEventListener('focusin', e => {
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setMenu(false);
+      toggle.focus();
+    }
   });
 
-  // Project index preview
-  var pvs = $$('.pv');
-  if (pvs.length) {
-    var rows = $$('.row');
-    var show = function (i) {
-      pvs.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-i') === i); });
-      rows.forEach(function (r) { r.classList.toggle('on', r.getAttribute('data-i') === i); });
-    };
-    rows.forEach(function (r) {
-      var i = r.getAttribute('data-i');
-      r.addEventListener('mouseenter', function () { show(i); });
-      r.addEventListener('focus', function () { show(i); });
+  // Persist the gallery selection when going back from a case study.
+  const filters = $$('.filters button');
+  if (filters.length) {
+    const projects = $$('[data-category]');
+    function filterProjects(button) {
+      filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      let count = 0;
+      projects.forEach(project => {
+        project.hidden = button !== filters[0] && project.dataset.category !== button.textContent;
+        if (!project.hidden) count++;
+      });
+      $('.filters [role=status]').textContent = count + (count === 1 ? ' project' : ' projects');
+    }
+    const url = new URL(location.href);
+    const active = filters.find(b => b.textContent === url.searchParams.get('category'));
+    if (active) filterProjects(active);
+    filters.forEach(button => button.addEventListener('click', () => {
+      filterProjects(button);
+      if (button === filters[0]) url.searchParams.delete('category');
+      else url.searchParams.set('category', button.textContent);
+      history.replaceState(null, '', url);
+    }));
+  }
+
+  // Only fetch test footage on demand.
+  const demo = $('.demo');
+  if (demo && demo.showModal) {
+    const video = $('video', demo);
+    const tests = $$('[data-video]', demo);
+    function playTest(button) {
+      tests.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      $('p', demo).textContent = button.dataset.description;
+      video.setAttribute('aria-label', button.dataset.description);
+      video.src = 'assets/vid/' + button.dataset.video + '.mp4';
+      video.play().catch(() => { /* Native controls allow manual playback. */ });
+    }
+    $('.watch').addEventListener('click', e => {
+      e.preventDefault();
+      demo.showModal();
+      playTest(tests[0]);
     });
-    show('0');
+    tests.forEach(button => button.addEventListener('click', () => playTest(button)));
+    $('.demo-head button').addEventListener('click', () => demo.close());
+    demo.addEventListener('click', e => { if (e.target === demo) demo.close(); });
+    demo.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
   }
 
   // Axon subsystem explorer
@@ -32,9 +73,13 @@
   if (subs.length) {
     var pick = function (n, scroll) {
       subs.forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-sub') === n); });
-      $$('.tab').forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-sub') === n ? 'true' : 'false'); });
+      $$('.tab').forEach(function (t) {
+        const selected = t.dataset.sub === n;
+        t.tabIndex = selected ? 0 : -1;
+        t.setAttribute('aria-selected', String(selected));
+      });
       $$('.spot').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-sub') === n); });
-      if (scroll && window.innerWidth < 900) { $('.ex-panels').scrollIntoView({ block: 'start' }); }
+      if (scroll && window.innerWidth <= 930) { $('.ex-panels').scrollIntoView({ block: 'start' }); }
     };
     $$('.tab, .spot').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -53,7 +98,7 @@
       });
     });
     var m = location.hash.match(/^#sub-(\d)$/);
-    pick(m ? m[1] : '1', false);
+    pick(m && $('#sub-' + m[1]) ? m[1] : '1', false);
     if (m) { window.addEventListener('load', function () { $('#subsystems').scrollIntoView(); }); }
   }
 

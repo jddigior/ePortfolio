@@ -16,10 +16,8 @@
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=20261124d">
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261217a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ9CX0GBKX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZJ9CX0GBKX');</script>
 </head>
@@ -27,18 +25,20 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="wordmark" href="/">Jonathan Di Giorgio</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/#work">Work</a>
-      <a href="/#projects">Projects</a>
+    <a class="wordmark" href="/" aria-label="JDG. Jonathan Di Giorgio home">JDG<span>.</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/projects/">Projects</a>
+      <a href="/#work">Experience</a>
       <a href="/#about">About</a>
-      <a class="nav-cta" href="/assets/docs/Jonathan_DiGiorgio_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="nav-cta" href="/assets/docs/Jonathan_DiGiorgio_Resume.pdf" target="_blank" rel="noopener">Resume <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>
 </header>
 <main id="main" class="proj"><div class="wrap nf">
 <h1>That page doesn't exist.</h1>
-<p>It may have moved when I rebuilt the site. <a href="/">Go to the home page</a> or <a href="/#projects">browse projects</a>.</p>
+<p>It may have moved when I rebuilt the site. <a href="/">Go to the home page</a> or <a href="/projects/">browse projects</a>.</p>
 </div></main><footer class="site-foot" id="contact">
   <div class="wrap">
     <div class="foot-grid">
@@ -61,6 +61,6 @@
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-next" type="button" aria-label="Next image">→</button>
 </dialog>
-<script src="/assets/site.js?v=20261124d" defer></script>
+<script src="/assets/site.js?v=20261217a" defer></script>
 </body>
 </html>

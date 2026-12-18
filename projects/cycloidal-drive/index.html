@@ -4,22 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cycloidal drive study · Jonathan Di Giorgio</title>
-<meta name="description" content="A fully printed 9:1 cycloidal reducer with no bearings, built to learn the mechanism.">
+<meta name="description" content="I calculated the geometry of a 9:1 cycloidal reducer by hand, then 3D printed and tested it without bearings.">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="canonical" href="https://www.jonathandigiorgio.com/projects/cycloidal-drive/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cycloidal drive study · Jonathan Di Giorgio">
-<meta property="og:description" content="A fully printed 9:1 cycloidal reducer with no bearings, built to learn the mechanism.">
+<meta property="og:description" content="I calculated the geometry of a 9:1 cycloidal reducer by hand, then 3D printed and tested it without bearings.">
 <meta property="og:image" content="https://www.jonathandigiorgio.com/assets/img/cyclo-run-363.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="../../favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=20261124d">
+<link rel="preload" href="../../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=20261217a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ9CX0GBKX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZJ9CX0GBKX');</script>
 </head>
@@ -27,36 +25,38 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="wordmark" href="../../">Jonathan Di Giorgio</a>
-    <nav class="nav" aria-label="Main">
-      <a href="../../#work">Work</a>
-      <a href="../../#projects" aria-current="page">Projects</a>
+    <a class="wordmark" href="../../" aria-label="JDG. Jonathan Di Giorgio home">JDG<span>.</span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../../projects/" aria-current="page">Projects</a>
+      <a href="../../#work">Experience</a>
       <a href="../../#about">About</a>
-      <a class="nav-cta" href="../../assets/docs/Jonathan_DiGiorgio_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="nav-cta" href="../../assets/docs/Jonathan_DiGiorgio_Resume.pdf" target="_blank" rel="noopener">Resume <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>
 </header>
 <main id="main" class="proj">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#projects">← All projects</a><span>07 of 10</span></nav>
-    <header class="proj-head">
-      <p class="proj-kind">Personal project</p>
-      <h1>Cycloidal drive study</h1>
-      <p class="proj-lede">A bearing-free, fully printed cycloidal reducer I built to understand the mechanism before using it in Axon V2.</p>
-    </header>
-    <div class="proj-facts">
-      <dl class="title-block compact"><div class="tb-cell"><dt>My role</dt><dd>Solo</dd></div><div class="tb-cell"><dt>Tools</dt><dd>Onshape, Arduino, stepper driver, 3D printing</dd></div></dl>
-      <dl class="figures big"><div><dt>9:1</dt><dd>reduction</dd></div><div><dt>0</dt><dd>bearings</dd></div></dl>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../projects/">← All projects</a><span>07 of 10</span></nav>
+    <div class="overview">
+      <header class="proj-head">
+        <p class="proj-kind">Personal project</p>
+        <h1>Cycloidal drive study</h1>
+        <p class="proj-lede">A bearing-free, fully printed cycloidal reducer I built to understand the mechanism before using it in Axon V2.</p>
+        <dl class="title-block"><div class="tb-cell"><dt>My role</dt><dd>Solo</dd></div><div class="tb-cell"><dt>Tools</dt><dd>Onshape, Arduino, stepper driver, 3D printing</dd></div></dl>
+
+      </header>
+      <div class="proj-hero"><figure class="plate" style="--nat:363px"><a class="zoom" href="../../assets/img/cyclo-run-363.webp" data-caption="Running off an Arduino and a stepper driver." aria-label="Open full size: Printed cycloidal drive wired to an Arduino on a breadboard"><img src="../../assets/img/cyclo-run-363.webp" srcset="../../assets/img/cyclo-run-363.webp 363w" sizes="(min-width: 900px) 580px, 100vw" width="363" height="355" alt="Printed cycloidal drive wired to an Arduino on a breadboard" decoding="async" fetchpriority="high"></a><figcaption>Running off an Arduino and a stepper driver.</figcaption></figure></div>
     </div>
+    <dl class="figures big"><div><dt>9:1</dt><dd>reduction</dd></div><div><dt>0</dt><dd>bearings</dd></div></dl>
   </div>
-  <div class="wrap proj-hero"><figure class="plate" style="--nat:363px"><a class="zoom" href="../../assets/img/cyclo-run-363.webp" data-caption="Running off an Arduino and a stepper driver." aria-label="Open full size: Printed cycloidal drive wired to an Arduino on a breadboard"><img src="../../assets/img/cyclo-run-363.webp" srcset="../../assets/img/cyclo-run-363.webp 363w" sizes="(min-width: 1280px) 1200px, 100vw" width="363" height="355" alt="Printed cycloidal drive wired to an Arduino on a breadboard" decoding="async" loading="lazy"></a><figcaption>Running off an Arduino and a stepper driver.</figcaption></figure></div>
   <div class="wrap proj-body">
-    <section class="psec"><h2>Why I built it</h2><div class="psec-body"><p>A lot of robots use cycloidal drives in their joints and I wanted to understand them properly before designing one into an arm. So I built one that's fully 3D printed, with no bearings at all.</p></div></section><section class="psec"><h2>How</h2><div class="psec-body"><ul class="ticks"><li>Read up on how cycloidal drives work and worked out the 9:1 geometry by hand.</li><li>Modelled it in Onshape for printing.</li><li>Drove it with a stepper motor, an Arduino and a stepper driver.</li></ul><figure class="plate" style="--nat:651px"><a class="zoom" href="../../assets/img/cyclo-section-651.webp" data-caption="Section view of the reducer." aria-label="Open full size: Section view of the 3D-printed cycloidal reducer"><img src="../../assets/img/cyclo-section-651.webp" srcset="../../assets/img/cyclo-section-651.webp 651w" sizes="(min-width: 1100px) 900px, 100vw" width="651" height="271" alt="Section view of the 3D-printed cycloidal reducer" decoding="async" loading="lazy"></a><figcaption>Section view of the reducer.</figcaption></figure></div></section><section class="psec"><h2>Results</h2><div class="psec-body"><p>It ran at 9:1 as designed, and it showed me several things to fix. Those fixes went straight into the Axon V2 shoulder and elbow gearboxes.</p></div></section>
-    
+    <section class="psec"><h2>Why I built it</h2><div class="psec-body"><p>A lot of robots use cycloidal drives in their joints and I wanted to understand them properly before designing one into an arm. So I built one that's fully 3D printed, with no bearings at all.</p></div></section><section class="psec"><h2>How</h2><div class="psec-body"><ul class="ticks"><li>Read up on how cycloidal drives work and worked out the 9:1 geometry by hand.</li><li>Modelled it in Onshape for printing.</li><li>Drove it with a stepper motor, an Arduino and a stepper driver.</li></ul><figure class="plate" style="--nat:651px"><a class="zoom" href="../../assets/img/cyclo-section-651.webp" data-caption="Section view of the reducer." aria-label="Open full size: Section view of the 3D-printed cycloidal reducer"><img src="../../assets/img/cyclo-section-651.webp" srcset="../../assets/img/cyclo-section-651.webp 651w" sizes="(min-width: 1100px) 900px, 100vw" width="651" height="271" alt="Section view of the 3D-printed cycloidal reducer" decoding="async" loading="lazy"></a><figcaption>Section view of the reducer.</figcaption></figure></div></section><section class="psec"><h2>Results</h2><div class="psec-body"><p>It ran at 9:1 as designed, and it showed me several things to fix. I used the same mechanism in the <a href='../axon-v2/#sub-2'>shoulder and elbow of Axon V2</a>, this time with bearings.</p></div></section>
   </div>
   <nav class="wrap pager" aria-label="More projects">
-    <a href="../../projects/chess-robot/"><span>Previous</span>Autonomous chess robot</a>
-    <a href="../../projects/light-switch/" class="next"><span>Next</span>Remote light switch</a>
+    <a href="../chess-robot/"><span>Previous</span>Autonomous chess robot</a>
+    <a href="../light-switch/" class="next"><span>Next</span>Remote light switch</a>
   </nav>
 </main>
 <footer class="site-foot" id="contact">
@@ -81,6 +81,6 @@
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-next" type="button" aria-label="Next image">→</button>
 </dialog>
-<script src="../../assets/site.js?v=20261124d" defer></script>
+<script src="../../assets/site.js?v=20261217a" defer></script>
 </body>
 </html>
